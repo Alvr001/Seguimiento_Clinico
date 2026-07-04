@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tema claro/oscuro: ya no se fuerza modo claro. Se respeta la clase .dark en <html>,
+   controlada por useDarkMode (ver src/lib/useDarkMode.js). */
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  @apply bg-gray-50 text-gray-800 font-sans antialiased;
+}
+html.dark body {
+  @apply bg-gray-900 text-gray-100;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Tipografía */
+h1, h2, h3 {
+  @apply font-display text-sky-800 dark:text-sky-200 font-semibold tracking-tight;
+}
+
+/* Números clínicos (riesgos %, edades, fechas) usan la mono para reforzar "medición" */
+.font-clinical {
+  @apply font-mono tabular-nums;
+}
+
+/* Tarjetas */
+.card {
+  @apply bg-white dark:bg-gray-800 shadow-sm rounded-xl p-4 border border-gray-200 dark:border-gray-700;
+}
+
+/* Botones */
+.btn-primary {
+  @apply bg-sky-600 hover:bg-sky-700 text-white font-medium px-4 py-2 rounded-lg transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-white dark:bg-gray-800 hover:bg-sky-50 dark:hover:bg-gray-700 text-sky-700 dark:text-sky-300 border border-sky-300 dark:border-sky-700 font-medium px-4 py-2 rounded-lg transition-colors;
+}
+
+/* Foco visible para accesibilidad de teclado */
+:focus-visible {
+  outline: 2px solid #2B6E64;
+  outline-offset: 2px;
+}
+
+/* Respeta prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
